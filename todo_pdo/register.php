@@ -1,6 +1,7 @@
 <?php
-// register.php — Inscription utilisateur avec validation serveur
+
 require_once __DIR__ . '/config.php';
+
 
 if (isLoggedIn()) {
     redirect('dashboard.php');
@@ -9,14 +10,14 @@ if (isLoggedIn()) {
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Récupération et nettoyage des entrées
     $name = trim($_POST['name'] ?? '');
+
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
-    // Validations
     if ($name === '') {
+
         $errors[] = 'Le nom est requis.';
     }
 
@@ -34,8 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Les mots de passe ne correspondent pas.';
     }
 
-    // Vérifier si l'email existe déjà (requête préparée)
     if (empty($errors)) {
+
         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
         $stmt->execute([$email]);
         $existing = $stmt->fetch();
@@ -45,8 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Si valide : hachage + INSERT
     if (empty($errors)) {
+
         $hashed = password_hash($password, PASSWORD_DEFAULT);
 
         $stmt = $pdo->prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)');

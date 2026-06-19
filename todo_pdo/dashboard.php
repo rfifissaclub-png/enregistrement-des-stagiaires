@@ -1,7 +1,7 @@
 <?php
-// dashboard.php — Gestion complète des stagiaires (CRUD)
 
 require_once __DIR__ . '/config.php';
+
 requireLogin();
 
 $userId = (int)($_SESSION['user_id'] ?? 0);
@@ -17,19 +17,19 @@ function validate_regex(string $value, string $pattern, string $error): ?string
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // 1) add_trainee
     if (isset($_POST['add_trainee'])) {
+
         $nom = trim($_POST['nom'] ?? '');
         $prenom = trim($_POST['prenom'] ?? '');
         $promo = trim($_POST['promo'] ?? '');
         $filiere = trim($_POST['filiere'] ?? '');
         $numero_cin = trim($_POST['numero_cin'] ?? '');
 
-        // Regex (serveur)
-        // - nom/prenom : lettres + espaces + tirets (min 2)
-        // - promo : 4 chiffres ou ex: 2024-2025 (simple)
-        // - filiere : lettres + espaces (min 2)
-        // - CIN : chiffres/alphanumériques longueur 6-20
+
+
+
+
+
         if ($nom === '') $errors[] = 'Le nom est requis.';
         else {
             $e = validate_regex($nom, '/^[A-Za-zÀ-ÖØ-öø-ÿ\- ]{2,100}$/u', 'Nom invalide.');
@@ -61,20 +61,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (empty($errors)) {
-            // INSERT préparé
             try {
+
                 $stmt = $pdo->prepare('INSERT INTO trainees (user_id, nom, prenom, promo, filiere, numero_cin) VALUES (?, ?, ?, ?, ?, ?)');
                 $stmt->execute([$userId, $nom, $prenom, $promo, $filiere, $numero_cin]);
                 redirect('dashboard.php');
             } catch (PDOException $ex) {
-                // Contrôle unique CIN (si déjà existant)
                 $errors[] = 'Un stagiaire avec ce numéro CIN existe déjà.';
+
             }
         }
     }
 
-    // 2) edit_trainee
     if (isset($_POST['edit_trainee'])) {
+
         $traineeId = (int)($_POST['trainee_id'] ?? 0);
         $nom = trim($_POST['nom'] ?? '');
         $prenom = trim($_POST['prenom'] ?? '');
@@ -127,8 +127,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3) delete_trainee
     if (isset($_POST['delete_trainee'])) {
+
         $traineeId = (int)($_POST['trainee_id'] ?? 0);
         if ($traineeId > 0) {
             $stmt = $pdo->prepare('DELETE FROM trainees WHERE id=? AND user_id=?');
@@ -138,8 +138,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Récupération des stagiaires
 $stmt = $pdo->prepare('SELECT * FROM trainees WHERE user_id=? ORDER BY created_at DESC');
+
 $stmt->execute([$userId]);
 $trainees = $stmt->fetchAll();
 $totalTrainees = count($trainees);
@@ -228,7 +228,7 @@ $totalTrainees = count($trainees);
             ?>
 
             <div class="task">
-                <!-- Affichage réduit (liste) -->
+
                 <div class="task-row">
                     <div class="task-main">
                         <div><strong>Nom:</strong> <?= secure($t['nom']) ?></div>
@@ -243,7 +243,7 @@ $totalTrainees = count($trainees);
                     </div>
                 </div>
 
-                <!-- Fenêtre / zone de modification (sur demande) -->
+
                 <div id="edit-form-<?= $traineeId ?>" class="edit-modal" style="display:none;">
                     <form method="post" action="dashboard.php">
                         <input type="hidden" name="trainee_id" value="<?= $traineeId ?>">
@@ -282,7 +282,7 @@ $totalTrainees = count($trainees);
                     </form>
                 </div>
 
-                <!-- Suppression -->
+
                 <form method="post" action="dashboard.php" class="delete-form">
                     <input type="hidden" name="trainee_id" value="<?= $traineeId ?>">
                     <button class="delete-btn" type="submit" name="delete_trainee" value="1" onclick="return confirm('Supprimer ce stagiaire ?')">Supprimer</button>

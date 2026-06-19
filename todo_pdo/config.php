@@ -1,9 +1,6 @@
 <?php
-// config.php — Connexion PDO + session + fonctions utilitaires
-
 session_start();
 
-// Connexion PDO (MySQL)
 $host = 'localhost';
 $dbname = 'todo_pdo_app';
 $user = 'root';
@@ -20,17 +17,14 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    // En prod, ne pas afficher les détails : garder un message générique
     die('Erreur de connexion à la base de données.');
 }
 
-// Protection XSS
 function secure($value)
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// Redirection HTTP
 function redirect($page)
 {
     header('Location: ' . $page);
@@ -48,4 +42,6 @@ function requireLogin()
         redirect('index.php');
     }
 }
+
+
 

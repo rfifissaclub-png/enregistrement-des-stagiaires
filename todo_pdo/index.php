@@ -1,6 +1,6 @@
 <?php
-// index.php — Connexion / authentification
 require_once __DIR__ . '/config.php';
+
 
 if (isLoggedIn()) {
     redirect('dashboard.php');
@@ -16,14 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($email === '' || $password === '') {
         $loginError = 'Email et mot de passe requis.';
     } else {
-        // Vérification email + mot de passe (SELECT préparé)
         $stmt = $pdo->prepare('SELECT id, name, email, password FROM users WHERE email = ? LIMIT 1');
+
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
-            // Stockage session
             $_SESSION['user_id'] = (int)$user['id'];
+
             $_SESSION['user_name'] = $user['name'];
             $_SESSION['user_email'] = $user['email'];
 
