@@ -1,0 +1,254 @@
+/* style.css — Design moderne responsive */
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #222;
+    margin: 0;
+}
+
+.auth-box {
+    width: 420px;
+    margin: auto;
+    80px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.auth-box h1 {
+    color: #2563eb;
+    margin-top: 0;
+}
+
+.auth-box h2 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.auth-box label {
+    font-weight: bold;
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe3f3;
+    border-radius: 8px;
+    outline: none;
+}
+
+.auth-box input:focus {
+    border-color: #2563eb;
+}
+
+.auth-box button {
+    width: 100%;
+    background: #2563eb;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: background 0.15s ease;
+}
+
+.auth-box button:hover {
+    background: #1e40af;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.alert.success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.dashboard {
+    width: 900px;
+    margin: 30px auto;
+    padding: 0 10px;
+}
+
+.logout {
+    background: #ef4444;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    float: right;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.stats {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.stat-card {
+    display: inline-block;
+    width: 30%;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin: 0 1.5%;
+    vertical-align: top;
+}
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-top: 20px;
+}
+
+.add-form input {
+    width: 75%;
+    display: inline-block;
+    vertical-align: middle;
+    padding: 12px;
+    border: 1px solid #dbe3f3;
+    border-radius: 8px;
+    outline: none;
+}
+
+.add-form button {
+    width: 22%;
+    float: right;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.add-form button:hover {
+    background: #1e40af;
+}
+
+.task {
+    background: #f9fafb;
+    padding: 10px;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+    margin: 10px 0;
+}
+
+.task-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.task-main {
+    font-size: 13.5px;
+    line-height: 1.35;
+}
+
+.task-actions {
+    flex: 0 0 auto;
+}
+
+/* Fenêtre / zone de modification (sur demande) */
+.edit-modal {
+    margin-top: 10px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 10px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+
+.task.done {
+    background: #ecfdf5;
+    border-left-color: #10b981;
+    color: #065f46;
+}
+
+.task.done .task-title {
+    text-decoration: line-through;
+    color: #6b7280;
+}
+
+.check-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-btn {
+    float: right;
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 18px 0;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .dashboard {
+        width: 100%;
+    }
+
+    .stat-card {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .auth-box {
+        width: 92%;
+    }
+}
+
